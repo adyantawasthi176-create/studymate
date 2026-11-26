@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10213a"><meta name="description" content="StudyMate — free school learning companion with subject notes, practice and quizzes.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>StudyMate — Learn. Practice. Excel.</title>
+<style>
+:root{--navy:#10213a;--blue:#2868b2;--pale:#edf4fc;--ink:#18283d;--muted:#69798d;--line:#e1e8f0;--bg:#f5f7fb;--green:#20845b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:white;padding:18px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;font-size:24px}.tag{font-size:10px;letter-spacing:2px;color:#b9cce4}
+main{max-width:1100px;margin:auto;padding:20px}.tabs{display:flex;gap:7px;overflow:auto;background:white;padding:8px;border:1px solid var(--line);border-radius:14px;margin-bottom:20px}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:#eaf1fa;color:#24578e;font-weight:700;cursor:pointer;font:inherit}
+button.active,.primary{background:var(--blue);color:white}.tabs button{white-space:nowrap}
+.hero{background:linear-gradient(125deg,#10213a,#24578e);color:white;border-radius:20px;padding:26px;margin-bottom:18px}
+.hero h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:8px 0}.hero p{color:#d5e4f5;max-width:650px}
+select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink)}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card,.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}
+.stat strong{display:block;font-size:26px;color:var(--blue)}.section{font-size:21px;margin:22px 0 12px}
+.subject{cursor:pointer;text-align:left;min-height:120px}.subject:hover{border-color:#9dbbe0;transform:translateY(-1px)}
+.emoji{font-size:26px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.topic{padding:13px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topic:last-child{border:0}.small{font-size:12px;padding:7px 10px}.done{background:#e3f5ec;color:var(--green)}
+.answer{display:block;width:100%;text-align:left;margin:8px 0;background:#f8fafc;border:1px solid var(--line);color:var(--ink)}
+.answer.selected{border-color:var(--blue);background:var(--pale)}.feedback{padding:12px;border-radius:10px;background:#e6f5ed;margin-top:12px}
+.progress{height:9px;background:#e7edf4;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.hidden{display:none}.pill{display:inline-block;background:#eaf1fa;color:#24578e;padding:4px 9px;border-radius:99px;font-size:12px}
+@media(max-width:560px){main{padding:13px}.hero{padding:20px}header{padding:15px}.topic{align-items:flex-start}.topic button{white-space:nowrap}}
+</style></head>
+<body>
+<header><div><div class="brand">🎓 StudyMate</div><div class="tag">LEARN • PRACTICE • EXCEL</div></div><span class="pill">Free learning</span></header>
+<main>
+<section class="hero"><span class="pill">Your smart learning companion</span><h1>Learn something new every day.</h1><p>Explore school subjects, revise key topics and practise with quizzes — all in one place.</p>
+<label for="classSelect">Choose your class&nbsp; </label><select id="classSelect"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option></select>
+</section>
+<nav class="tabs" aria-label="Main navigation"><button class="active" data-tab="home">Home</button><button data-tab="subjects">Subjects</button><button data-tab="practice">Practice quiz</button><button data-tab="progress">My progress</button></nav>
+<section id="home">
+<div class="stats"><div class="stat"><strong id="subjectCount">8</strong><span class="muted">Subjects</span></div><div class="stat"><strong id="doneCount">0</strong><span class="muted">Topics completed</span></div><div class="stat"><strong>24/7</strong><span class="muted">Learn at your pace</span></div></div>
+<h2 class="section">Explore your subjects</h2><div class="grid" id="homeSubjects"></div>
+<div class="card" style="margin-top:16px"><h3>Daily learning tip</h3><p class="muted">Study in short focused sessions. After each topic, try explaining it in your own words and solve a few questions.</p><button class="primary" onclick="showTab('practice')">Try a quick quiz</button></div>
+</section>
+<section id="subjects" class="hidden"><h2 class="section" style="margin-top:0">Subjects & chapters</h2><input id="search" type="search" placeholder="Search a subject or topic…" style="width:100%;margin-bottom:12px"><div class="grid" id="subjectGrid"></div><div id="topicPanel" class="card hidden" style="margin-top:15px"></div></section>
+<section id="practice" class="hidden"><h2 class="section" style="margin-top:0">Practice quiz</h2><div class="card"><span class="pill">Computer Applications · Java</span><h3>What is encapsulation in Java?</h3><div id="answers"></div><button id="checkAnswer" class="primary" disabled>Check answer</button><div id="quizFeedback"></div><button id="nextQuestion" class="hidden" style="margin-left:8px">Try again</button></div><p class="muted">This is a starter sample quiz. More board-wise question banks can be added.</p></section>
+<section id="progress" class="hidden"><h2 class="section" style="margin-top:0">My progress</h2><div class="card"><div class="row"><h3>Topics completed</h3><strong id="progressText">0 / 37</strong></div><div class="progress"><span id="progressBar" style="width:0%"></span></div><p class="muted">Your progress is saved in this browser on this device.</p></div><div id="progressSubjects" style="margin-top:12px"></div></section>
+</main><footer>StudyMate · A free learning starter website<br>Learning content should be checked against your school board and syllabus.</footer>
+<script>
+const subjects=[
+{name:'Computer Applications',emoji:'💻',topics:['Java basics','Encapsulation','Inheritance','Arrays','Function overloading']},
+{name:'Mathematics',emoji:'📐',topics:['Algebra','Geometry','Trigonometry','Statistics','Mensuration']},
+{name:'Physics',emoji:'⚛️',topics:['Light','Sound','Electricity','Force','Work and energy']},
+{name:'Chemistry',emoji:'🧪',topics:['Periodic table','Chemical bonding','Acids and bases','Organic chemistry']},
+{name:'Biology',emoji:'🌱',topics:['Cell biology','Genetics','Human anatomy','Plant physiology']},
+{name:'English',emoji:'📖',topics:['Grammar','Composition','Literature','Comprehension']},
+{name:'History & Civics',emoji:'🏛️',topics:['Indian national movement','World wars','The Constitution','Union legislature']},
+{name:'Geography',emoji:'🌍',topics:['Climate','Soils','Natural vegetation','Transport','Map work']}
+];
+let completed=JSON.parse(localStorage.getItem('studymate-done')||'[]'),selected=subjects[0],picked='';
+const total=subjects.reduce((n,s)=>n+s.topics.length,0);
+function save(){localStorage.setItem('studymate-done',JSON.stringify(completed));renderProgress()}
+function markDone(topic){const key=selected.name+'|'+topic;if(!completed.includes(key))completed.push(key);save();renderTopics()}
+function showTab(tab){document.querySelectorAll('main>section[id]').forEach(s=>s.classList.toggle('hidden',s.id!==tab));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='progress')renderProgress()}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function subjectCard(s){return `<button class="card subject" data-subject="${s.name}"><span class="emoji">${s.emoji}</span><h3>${s.name}</h3><span class="muted">${s.topics.length} starter topics</span></button>`}
+function openSubject(name){selected=subjects.find(s=>s.name===name)||subjects[0];showTab('subjects');document.getElementById('topicPanel').classList.remove('hidden');renderTopics()}
+function bindSubjectButtons(){document.querySelectorAll('[data-subject]').forEach(b=>b.onclick=()=>openSubject(b.dataset.subject))}
+function renderTopics(){const p=document.getElementById('topicPanel');p.innerHTML=`<h3>${selected.emoji} ${selected.name}</h3><p class="muted">${document.getElementById('classSelect').value} · Starter topic outline</p>`+selected.topics.map((t,i)=>{let done=completed.includes(selected.name+'|'+t);return `<div class="topic"><div><b>${i+1}. ${t}</b><div class="muted">Notes · Examples · Practice questions</div></div><button class="small ${done?'done':'primary'}" data-topic="${encodeURIComponent(t)}">${done?'Completed ✓':'Mark done'}</button></div>`}).join('');p.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>markDone(decodeURIComponent(b.dataset.topic)))}
+function renderProgress(){document.getElementById('doneCount').textContent=completed.length;document.getElementById('progressText').textContent=`${completed.length} / ${total}`;document.getElementById('progressBar').style.width=`${completed.length/total*100}%`;document.getElementById('progressSubjects').innerHTML=subjects.map(s=>{let n=completed.filter(x=>x.startsWith(s.name+'|')).length;return `<div class="card" style="margin-bottom:8px"><div class="row"><b>${s.emoji} ${s.name}</b><span class="muted">${n}/${s.topics.length}</span></div><div class="progress" style="margin-top:9px"><span style="width:${n/s.topics.length*100}%"></span></div></div>`}).join('')}
+function renderSubjectLists(){document.getElementById('homeSubjects').innerHTML=subjects.map(subjectCard).join('');document.getElementById('subjectGrid').innerHTML=subjects.map(subjectCard).join('');bindSubjectButtons();renderProgress()}
+document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.getElementById('subjectGrid').innerHTML=subjects.filter(s=>s.name.toLowerCase().includes(q)||s.topics.some(t=>t.toLowerCase().includes(q))).map(subjectCard).join('');bindSubjectButtons()});
+document.getElementById('classSelect').addEventListener('change',()=>{if(!document.getElementById('topicPanel').classList.contains('hidden'))renderTopics()});
+const opts=[['a','Wrapping data and methods into a single unit'],['b','Repeating a loop'],['c','Creating multiple classes only'],['d','Deleting variables']];
+function initQuiz(){document.getElementById('answers').innerHTML=opts.map(([k,t])=>`<button class="answer" data-answer="${k}">${k.toUpperCase()}. ${t}</button>`).join('');document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{picked=b.dataset.answer;document.querySelectorAll('.answer').forEach(x=>x.classList.toggle('selected',x===b));document.getElementById('checkAnswer').disabled=false});document.getElementById('quizFeedback').innerHTML='';document.getElementById('checkAnswer').disabled=true;document.getElementById('nextQuestion').classList.add('hidden')}
+document.getElementById('checkAnswer').onclick=()=>{document.getElementById('quizFeedback').innerHTML=`<div class="feedback">${picked==='a'?'Correct!':'Not quite. '}Encapsulation bundles data and methods in one unit, usually a class, and controls access to data.</div>`;document.getElementById('nextQuestion').classList.remove('hidden')};
+document.getElementById('nextQuestion').onclick=initQuiz;
+renderSubjectLists();initQuiz();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

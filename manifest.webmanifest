@@ -1,0 +1,16 @@
+{
+  "name": "StudyMate - Learn Practice Excel",
+  "short_name": "StudyMate",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#10213a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
